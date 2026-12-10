@@ -371,6 +371,13 @@ st.markdown("""
         div[data-testid="stChatMessage"] th,
         div[data-testid="stChatMessage"] td { padding: 4px 6px !important; white-space: nowrap; }
     }
+    /* Narrowest phones (320px, e.g. iPhone SE): late-season clinch codes
+       ("Chiefs (x)") need the last few pixels of a six-column table. */
+    @media (max-width: 360px) {
+        div[data-testid="stChatMessage"] table { font-size: 12px; }
+        div[data-testid="stChatMessage"] th,
+        div[data-testid="stChatMessage"] td { padding: 4px 3px !important; }
+    }
 
     /* ── Mobile breakpoint (≤ 480px) ───────────────────────────── */
     @media (max-width: 480px) {
