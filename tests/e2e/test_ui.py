@@ -201,6 +201,7 @@ def test_legal_text_in_sidebar_not_mid_page(app):
     assert "not affiliated" in legal.inner_text()
     assert legal.get_by_role("link", name="Terms").count() == 1
     assert legal.get_by_role("link", name="Privacy").count() == 1
+    assert legal.get_by_role("link", name="Accessibility").count() == 1
 
 
 

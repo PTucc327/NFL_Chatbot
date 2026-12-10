@@ -56,11 +56,12 @@ def _save_prefs(prefs: dict) -> None:
         pass  # non-fatal — profile just won't persist across restarts
 
 def _legal_urls() -> tuple:
-    """Terms / Privacy links on GitHub (REPO_URL), or '#' when unset."""
+    """Terms / Privacy / Accessibility links on GitHub (REPO_URL), or '#' when unset."""
     repo = os.getenv("REPO_URL", "")
     if not repo:
-        return "#", "#"
-    return f"{repo}/blob/main/TERMS_OF_SERVICE.md", f"{repo}/blob/main/PRIVACY_POLICY.md"
+        return "#", "#", "#"
+    return (f"{repo}/blob/main/TERMS_OF_SERVICE.md", f"{repo}/blob/main/PRIVACY_POLICY.md",
+            f"{repo}/blob/main/ACCESSIBILITY.md")
 
 
 # ------------------------------------------------------------------
@@ -369,6 +370,13 @@ st.markdown("""
         div[data-testid="stChatMessage"] table { font-size: 12.5px; }
         div[data-testid="stChatMessage"] th,
         div[data-testid="stChatMessage"] td { padding: 4px 6px !important; white-space: nowrap; }
+    }
+    /* Narrowest phones (320px, e.g. iPhone SE): late-season clinch codes
+       ("Chiefs (x)") need the last few pixels of a six-column table. */
+    @media (max-width: 360px) {
+        div[data-testid="stChatMessage"] table { font-size: 12px; }
+        div[data-testid="stChatMessage"] th,
+        div[data-testid="stChatMessage"] td { padding: 4px 3px !important; }
     }
 
     /* ── Mobile breakpoint (≤ 480px) ───────────────────────────── */
@@ -1283,11 +1291,12 @@ with st.sidebar:
     # Legal links and attribution live here, at the bottom of the sidebar,
     # rather than in the middle of the main page. The header keeps the short
     # "AI-generated, not for betting" note.
-    _tos_url, _priv_url = _legal_urls()
+    _tos_url, _priv_url, _a11y_url = _legal_urls()
     st.markdown(
         f'<div class="sb-legal">Independent fan project — not affiliated with the NFL, '
         f'its teams, ESPN, Sleeper or Google. AI answers may be wrong; not for betting.<br>'
         f'<a href="{_tos_url}" target="_blank">Terms</a> · '
-        f'<a href="{_priv_url}" target="_blank">Privacy</a> · © 2026 Sideline</div>',
+        f'<a href="{_priv_url}" target="_blank">Privacy</a> · '
+        f'<a href="{_a11y_url}" target="_blank">Accessibility</a> · © 2026 Sideline</div>',
         unsafe_allow_html=True,
     )
