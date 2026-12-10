@@ -120,5 +120,6 @@ def test_phone_flow(device):
     assert legal.is_visible()
     assert legal.get_by_role("link", name="Terms").is_visible()
     assert legal.get_by_role("link", name="Privacy").is_visible()
+    assert legal.get_by_role("link", name="Accessibility").is_visible()
 
     assert not a.errors, a.errors
