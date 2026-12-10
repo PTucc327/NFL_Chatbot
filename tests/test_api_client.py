@@ -1401,7 +1401,7 @@ def test_seed_sentence_is_not_part_of_the_table():
 
 def test_standings_table_uses_short_clinch_codes_with_key():
     """Full clinch phrases in the Team column made the table too wide for phones."""
-    from src.api_client import _standings_table
+    _standings_table = _client_mod._standings_table
     rows = [dict(name="Kansas City Chiefs", record="11-2", div="5-0", diff="+120", streak="W5",
                  seed=1, clinch="clinched playoff berth", clinch_code="x"),
             dict(name="Denver Broncos", record="7-6", div="2-3", diff="+5", streak="W1",
