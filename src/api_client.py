@@ -489,6 +489,9 @@ def _standings_row(entry: Dict[str, Any]) -> Dict[str, Any]:
         "streak": stats.get("streak", ""),
         "seed": seed,
         "clinch": _CLINCH.get((stats.get("clincher") or "").lower(), ""),
+        "clinch_code": ("z" if (stats.get("clincher") or "").lower() in ("z", "*")
+                        else (stats.get("clincher") or "").lower()
+                        if (stats.get("clincher") or "").lower() in _CLINCH else ""),
     }
 
 
@@ -522,9 +525,16 @@ def _standings_table(rows: List[Dict[str, Any]], highlight: Optional[str] = None
         # division/conference heading already gives the context.
         short = r["name"].split()[-1] if r["name"] else r["name"]
         name = f"**{short}**" if highlight and r["name"] == highlight else short
-        clinch = f" ({r['clinch']})" if r["clinch"] else ""
+        # Short code ("Chiefs (x)") so late-season clinch markers don't push
+        # the table wider than a phone; the key under the table spells them out.
+        code = r.get("clinch_code", "")
+        clinch = f" ({code})" if code else ""
         out.append(f"| {name}{clinch} | {r['record']} | {r['div'] or '-'} | {r['diff'] or '-'} | "
                    f"{r['streak'] or '-'} | {r['seed'] or '-'} |")
+    used = [c for c in ("z", "y", "x", "e") if any(r.get("clinch_code") == c for r in rows)]
+    if used:
+        # Blank line first, or Markdown would read the key as another table row.
+        out += ["", "_" + " · ".join(f"{c} = {_CLINCH[c]}" for c in used) + "_"]
     return out
 
 

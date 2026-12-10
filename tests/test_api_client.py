@@ -1397,3 +1397,17 @@ def test_seed_sentence_is_not_part_of_the_table():
         out = _client_mod.get_standings("Ravens")
     table_end = out.rindex("|")
     assert out[table_end:].startswith("|\n\nBaltimore Ravens are the")
+
+
+def test_standings_table_uses_short_clinch_codes_with_key():
+    """Full clinch phrases in the Team column made the table too wide for phones."""
+    from src.api_client import _standings_table
+    rows = [dict(name="Kansas City Chiefs", record="11-2", div="5-0", diff="+120", streak="W5",
+                 seed=1, clinch="clinched playoff berth", clinch_code="x"),
+            dict(name="Denver Broncos", record="7-6", div="2-3", diff="+5", streak="W1",
+                 seed=None, clinch="", clinch_code="")]
+    out = _standings_table(rows)
+    assert "| Chiefs (x) |" in out[2]
+    assert "clinched" not in "\n".join(out[:4])
+    assert out[-2] == "" and out[-1] == "_x = clinched playoff berth_"
+    assert _standings_table(rows[1:])[-1].startswith("| Broncos |")  # no key when nobody clinched
